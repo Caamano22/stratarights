@@ -10,6 +10,17 @@ export const metadata: Metadata = {
 
 const VIDEOS = [
   {
+    slug: "buying-a-strata",
+    title: "Buying a condo? The paperwork matters more than the paint",
+    description:
+      "In BC, order the Form B information certificate — it shows the fees, the debts, and what's coming. In Ontario, it's the status certificate — same idea, and it legally binds the corporation. Either way, read the minutes, check the reserve fund, and look for a special levy hiding in the future. A cheap unit in a sick building is no bargain.",
+    duration: "0:36",
+    src: "/videos/buying-a-strata.mp4",
+    poster: "/videos/buying-a-strata-poster.jpg",
+    ctaHref: "/buyer-checklist",
+    ctaLabel: "Run the buyer checklist",
+  },
+  {
     slug: "special-levy",
     title: "A special levy lands in your mailbox",
     description:
