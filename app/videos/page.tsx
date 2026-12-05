@@ -10,6 +10,17 @@ export const metadata: Metadata = {
 
 const VIDEOS = [
   {
+    slug: "reserve-fund",
+    title: "Is your building saving enough?",
+    description:
+      "Your strata's roof, elevators, and parkade won't last forever — who's saving for them? In BC, your strata must get a depreciation report every five years, and at least ten percent of the budget must go into the reserve fund. In Ontario, it's called a reserve fund study, updated every three years. Read yours: if the fund is behind the report, a special levy is likely in your future.",
+    duration: "0:34",
+    src: "/videos/reserve-fund.mp4",
+    poster: "/videos/reserve-fund-poster.jpg",
+    ctaHref: "/reserve-fund",
+    ctaLabel: "Read the reserve fund explainer",
+  },
+  {
     slug: "buying-a-strata",
     title: "Buying a condo? The paperwork matters more than the paint",
     description:
