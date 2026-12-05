@@ -8,6 +8,7 @@ const NAV = [
   { href: "/reserve-fund", label: "Reserve fund" },
   { href: "/letter", label: "Letter" },
   { href: "/meetings", label: "Meetings" },
+  { href: "/videos", label: "Videos" },
 ];
 
 export function Header() {

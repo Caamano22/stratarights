@@ -1,6 +1,8 @@
 import { Suspense } from "react";
+import Link from "next/link";
 import type { Metadata } from "next";
 import { CheckerTool } from "@/components/CheckerTool";
+import { VideoPlayer } from "@/components/VideoPlayer";
 import {
   SITUATIONS,
   type ProvinceId,
@@ -43,14 +45,43 @@ export default function CheckerPage({
   searchParams: Promise<{ province?: string; situation?: string }>;
 }) {
   return (
-    <Suspense
-      fallback={
-        <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
-          <p className="text-muted">Loading the rights checker…</p>
+    <>
+      <section className="mx-auto max-w-5xl px-4 pt-10 sm:px-6">
+        <div className="rounded-2xl border border-line bg-white p-5 sm:p-6">
+          <h2 className="font-display text-2xl font-bold tracking-tight text-teal">
+            Watch: Can your strata fine you?
+          </h2>
+          <div className="mx-auto mt-5 w-full max-w-[300px]">
+            <VideoPlayer
+              src="/videos/can-strata-fine-me.mp4"
+              poster="/videos/can-strata-fine-me-poster.jpg"
+              label="Video: Can your strata fine me?"
+            />
+          </div>
+          <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-muted">
+            In BC, fines are capped — $200 for a bylaw, $50 for a rule — and
+            only after written notice and a chance to respond. In Ontario,
+            boards can&apos;t fine at all.
+          </p>
+          <p className="mt-2 text-sm">
+            <Link
+              href="/videos"
+              className="font-bold text-accent-dark underline underline-offset-2 hover:text-teal"
+            >
+              See all videos →
+            </Link>
+          </p>
         </div>
-      }
-    >
-      <CheckerLoader searchParams={searchParams} />
-    </Suspense>
+      </section>
+      <Suspense
+        fallback={
+          <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+            <p className="text-muted">Loading the rights checker…</p>
+          </div>
+        }
+      >
+        <CheckerLoader searchParams={searchParams} />
+      </Suspense>
+    </>
   );
 }

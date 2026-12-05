@@ -22,6 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/reserve-fund", priority: 0.8, changeFrequency: "monthly", lastModified: LAST_MODIFIED_LAUNCH },
     { path: "/letter", priority: 0.8, changeFrequency: "monthly", lastModified: LAST_MODIFIED_LAUNCH },
     { path: "/meetings", priority: 0.8, changeFrequency: "monthly", lastModified: LAST_MODIFIED_LAUNCH },
+    { path: "/videos", priority: 0.8, changeFrequency: "monthly", lastModified: LAST_MODIFIED_GUIDES },
     { path: "/can-my-strata-fine-me", priority: 0.7, changeFrequency: "monthly", lastModified: LAST_MODIFIED_GUIDES },
     { path: "/strata-special-levy-bc", priority: 0.7, changeFrequency: "monthly", lastModified: LAST_MODIFIED_GUIDES },
     { path: "/condo-status-certificate-ontario", priority: 0.7, changeFrequency: "monthly", lastModified: LAST_MODIFIED_GUIDES },
