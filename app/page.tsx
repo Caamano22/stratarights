@@ -50,6 +50,34 @@ const TOOLS = [
   },
 ];
 
+const GUIDES = [
+  {
+    href: "/can-my-strata-fine-me",
+    title: "Can my strata fine me?",
+    body: "BC can — up to $200 per bylaw breach — but only through the section 135 procedure. Ontario corporations have no general power to fine.",
+  },
+  {
+    href: "/strata-special-levy-bc",
+    title: "Special levy in BC",
+    body: "The 3/4 vote, what the resolution must state, how your share is worked out, and what happens if you don't pay.",
+  },
+  {
+    href: "/condo-status-certificate-ontario",
+    title: "Ontario condo status certificate",
+    body: "What it is, what it must contain, and what to check in it before subjects come off.",
+  },
+  {
+    href: "/bc-strata-depreciation-report",
+    title: "BC strata depreciation report",
+    body: "What it contains, who can write it, what 'healthy' looks like, and the red flags.",
+  },
+  {
+    href: "/dispute-strata-fine-bc",
+    title: "How to dispute a strata fine in BC",
+    body: "The section 135 steps, the hearing, and the Civil Resolution Tribunal if it fails.",
+  },
+];
+
 const HOW_IT_WORKS = [
   {
     n: "01",
@@ -365,6 +393,39 @@ export default function Home() {
               </p>
             </details>
           ))}
+        </div>
+      </section>
+
+      {/* Guides */}
+      <section className="border-t border-line bg-white">
+        <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6">
+          <h2 className="font-display text-3xl font-bold tracking-tight text-teal">
+            Guides
+          </h2>
+          <p className="mt-2 max-w-2xl text-muted">
+            Longer reads on the questions people search for — the same rules
+            as the tools, with the detail. General information, not legal
+            advice.
+          </p>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2">
+            {GUIDES.map((g) => (
+              <Link
+                key={g.href}
+                href={g.href}
+                className="group rounded-2xl border border-line bg-bg p-6 transition-colors hover:border-teal hover:bg-white"
+              >
+                <h3 className="text-lg font-bold text-teal group-hover:underline">
+                  {g.title}
+                </h3>
+                <p className="mt-1.5 text-[15px] leading-relaxed text-muted">
+                  {g.body}
+                </p>
+                <span className="mt-3 inline-block text-sm font-bold text-accent-dark">
+                  Read the guide →
+                </span>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 

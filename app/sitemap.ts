@@ -2,25 +2,36 @@ import type { MetadataRoute } from "next";
 
 const SITE_URL = "https://stratarights.ca";
 
-// Fixed last-modified date (launch date) so the sitemap prerenders
-// statically. With Cache Components enabled, new Date() would make it
-// dynamic instead.
-const LAST_MODIFIED = "2026-12-04";
+// Fixed last-modified dates so the sitemap prerenders statically. With
+// Cache Components enabled, new Date() would make it dynamic instead.
+// Launch date for the original routes; content-page date for the guides.
+const LAST_MODIFIED_LAUNCH = "2026-12-04";
+const LAST_MODIFIED_GUIDES = "2026-12-05";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes: Array<{ path: string; priority: number; changeFrequency: "weekly" | "monthly" }> = [
-    { path: "", priority: 1, changeFrequency: "weekly" },
-    { path: "/checker", priority: 0.8, changeFrequency: "monthly" },
-    { path: "/levy-calculator", priority: 0.8, changeFrequency: "monthly" },
-    { path: "/buyer-checklist", priority: 0.8, changeFrequency: "monthly" },
-    { path: "/reserve-fund", priority: 0.8, changeFrequency: "monthly" },
-    { path: "/letter", priority: 0.8, changeFrequency: "monthly" },
-    { path: "/meetings", priority: 0.8, changeFrequency: "monthly" },
+  const routes: Array<{
+    path: string;
+    priority: number;
+    changeFrequency: "weekly" | "monthly";
+    lastModified: string;
+  }> = [
+    { path: "", priority: 1, changeFrequency: "weekly", lastModified: LAST_MODIFIED_LAUNCH },
+    { path: "/checker", priority: 0.8, changeFrequency: "monthly", lastModified: LAST_MODIFIED_LAUNCH },
+    { path: "/levy-calculator", priority: 0.8, changeFrequency: "monthly", lastModified: LAST_MODIFIED_LAUNCH },
+    { path: "/buyer-checklist", priority: 0.8, changeFrequency: "monthly", lastModified: LAST_MODIFIED_LAUNCH },
+    { path: "/reserve-fund", priority: 0.8, changeFrequency: "monthly", lastModified: LAST_MODIFIED_LAUNCH },
+    { path: "/letter", priority: 0.8, changeFrequency: "monthly", lastModified: LAST_MODIFIED_LAUNCH },
+    { path: "/meetings", priority: 0.8, changeFrequency: "monthly", lastModified: LAST_MODIFIED_LAUNCH },
+    { path: "/can-my-strata-fine-me", priority: 0.7, changeFrequency: "monthly", lastModified: LAST_MODIFIED_GUIDES },
+    { path: "/strata-special-levy-bc", priority: 0.7, changeFrequency: "monthly", lastModified: LAST_MODIFIED_GUIDES },
+    { path: "/condo-status-certificate-ontario", priority: 0.7, changeFrequency: "monthly", lastModified: LAST_MODIFIED_GUIDES },
+    { path: "/bc-strata-depreciation-report", priority: 0.7, changeFrequency: "monthly", lastModified: LAST_MODIFIED_GUIDES },
+    { path: "/dispute-strata-fine-bc", priority: 0.7, changeFrequency: "monthly", lastModified: LAST_MODIFIED_GUIDES },
   ];
 
-  return routes.map(({ path, priority, changeFrequency }) => ({
+  return routes.map(({ path, priority, changeFrequency, lastModified }) => ({
     url: `${SITE_URL}${path}`,
-    lastModified: LAST_MODIFIED,
+    lastModified,
     changeFrequency,
     priority,
   }));
