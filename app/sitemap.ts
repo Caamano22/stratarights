@@ -21,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/buyer-checklist", priority: 0.8, changeFrequency: "monthly", lastModified: LAST_MODIFIED_LAUNCH },
     { path: "/reserve-fund", priority: 0.8, changeFrequency: "monthly", lastModified: LAST_MODIFIED_LAUNCH },
     { path: "/letter", priority: 0.8, changeFrequency: "monthly", lastModified: LAST_MODIFIED_LAUNCH },
+    { path: "/document-pack", priority: 0.8, changeFrequency: "monthly", lastModified: LAST_MODIFIED_GUIDES },
     { path: "/meetings", priority: 0.8, changeFrequency: "monthly", lastModified: LAST_MODIFIED_LAUNCH },
     { path: "/videos", priority: 0.8, changeFrequency: "monthly", lastModified: LAST_MODIFIED_GUIDES },
     { path: "/can-my-strata-fine-me", priority: 0.7, changeFrequency: "monthly", lastModified: LAST_MODIFIED_GUIDES },

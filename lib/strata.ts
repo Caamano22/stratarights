@@ -952,6 +952,261 @@ Thank you,
 ${name}`;
 }
 
+/**
+ * Pack-only letter types ($15 document pack). These are deliberately NOT
+ * part of the free LETTER_TYPES list — the free generator keeps its three
+ * letters, and the pack adds these two letters (each in a BC and an
+ * Ontario variant) plus the per-letter extras in PACK_EXTRAS below.
+ * Draft wording only, same as the free letters: the owner should check
+ * the letter against their own documents before sending.
+ */
+export type PackLetterType = "levy-bc" | "levy-on" | "meeting-bc" | "meeting-on";
+
+export const PACK_LETTER_TYPES: { id: PackLetterType; title: string; short: string }[] = [
+  {
+    id: "levy-bc",
+    title: "Challenge a special levy (BC)",
+    short: "Ask for the 3/4-vote record and your share calculation — and pay under protest while it's checked.",
+  },
+  {
+    id: "levy-on",
+    title: "Challenge a special assessment (Ontario)",
+    short: "Ask for the board resolution behind the charge and the calculation of your share.",
+  },
+  {
+    id: "meeting-bc",
+    title: "Demand a special general meeting (BC)",
+    short: "The written demand owners holding 20% of the votes can make under s. 43.",
+  },
+  {
+    id: "meeting-on",
+    title: "Requisition a meeting of owners (Ontario)",
+    short: "The requisition owners of 15% of the units can make under s. 46.",
+  },
+];
+
+/** Build a pack-only letter. Same LetterFields shape as the free letters;
+ * for the meeting letters, `detail` is the business to be discussed. */
+export function buildPackLetter(type: PackLetterType, f: LetterFields): string {
+  const dateStr = f.date.toLocaleDateString("en-CA", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+  const name = orBlank(f.name, "[Your name]");
+  const corp = orBlank(f.corporation, "[Strata / condo corporation]");
+  const unit = orBlank(f.unit, "[Unit]");
+  const detail = orBlank(f.detail, "[Details]");
+
+  if (type === "levy-bc") {
+    // Owners who are not paying yet can delete the under-protest paragraph.
+    return `${dateStr}
+
+${corp}
+Re: Challenge to special levy — ${unit}
+
+Dear Council,
+
+I am writing about the following special levy:
+
+${detail}
+
+Before I treat this levy as final, please send me:
+
+1. A copy of the resolution authorising the levy and the record of the vote. A special levy must be approved by a 3/4 vote at a general meeting (s. 108(2) of the Strata Property Act).
+2. The calculation of my share — my unit entitlement divided by the total unit entitlement, multiplied by the total levy.
+
+If the vote or the calculation does not match the Act and the strata's schedule of unit entitlement, please correct my share and confirm the correction in writing.
+
+To keep my account in good standing while this is resolved — and so that no lien or other collection step is taken against my lot in the meantime — I am paying the levy under protest, without prejudice to this challenge.
+
+Thank you,
+${name}`;
+  }
+
+  if (type === "levy-on") {
+    return `${dateStr}
+
+${corp}
+Re: Challenge to special assessment — ${unit}
+
+Dear Board,
+
+I am writing about the following one-time charge added to my common expenses:
+
+${detail}
+
+Ontario has no BC-style levy vote — a charge like this is a special assessment, so its authority comes from the board. Please send me:
+
+1. A copy of the board resolution authorising the assessment.
+2. The calculation of my share, based on my proportion of the common expenses.
+3. Confirmation of what the status certificate shows for this assessment.
+
+If the resolution or the calculation is wrong, please correct my account and confirm the correction in writing.
+
+I am paying the amount under protest while this is reviewed, so my account stays in good standing.
+
+Thank you,
+${name}`;
+  }
+
+  if (type === "meeting-bc") {
+    return `${dateStr}
+
+${corp}
+Re: Demand for a special general meeting — ${unit}
+
+Dear Council,
+
+Under section 43 of the Strata Property Act, the owners signing below — who together hold at least 20% of the strata corporation's votes — demand in writing that the council call a special general meeting.
+
+The business to be dealt with at the meeting is:
+
+${detail}
+
+Please call the meeting and give notice of it as the Act requires. Questions about the wording can be directed to me on behalf of the owners listed below.
+
+[Names, unit numbers and signatures of the owners joining this demand]
+
+Thank you,
+${name}`;
+  }
+
+  return `${dateStr}
+
+${corp}
+Re: Requisition for a meeting of owners — ${unit}
+
+Dear Board,
+
+Under section 46 of the Condominium Act, 1998, the owners signing below — owners of at least 15% of the units — requisition a meeting of owners.
+
+The business to be discussed at the meeting is:
+
+${detail}
+
+Please call the meeting as the Act requires. Questions about the wording can be directed to me on behalf of the owners listed below.
+
+[Names, unit numbers and signatures of the owners joining this requisition]
+
+Thank you,
+${name}`;
+}
+
+/**
+ * Per-letter extras that come with the $15 document pack — the depth the
+ * free generator does not offer. One entry per pack letter (the pack holds
+ * all four letters: the two free-generator subjects plus the two pack-only
+ * letters above). Every deadline, threshold and tribunal named here comes
+ * from the verified data elsewhere in this file; the rest is generic good
+ * practice (keep a copy, get proof of delivery, ask for refusals in
+ * writing).
+ */
+export interface PackLetterExtras {
+  id: "fine" | "records" | "levy" | "meeting";
+  title: string;
+  blurb: string;
+  packOnly: boolean;
+  checklist: string[];
+  attach: string[];
+  ifNo: string[];
+}
+
+export const PACK_EXTRAS: PackLetterExtras[] = [
+  {
+    id: "fine",
+    title: "Dispute a strata fine (BC)",
+    blurb:
+      "The letter asks for the s. 135 particulars and a hearing. The pack adds the timing and the follow-through.",
+    packOnly: false,
+    checklist: [
+      "Send it as soon as the fine lands — ask for the hearing in writing right away; don't wait for the next council meeting.",
+      "The strata's side of the clock: written particulars of the complaint, a reasonable chance to answer, and a written decision (s. 135) — the fine isn't final until that process is complete.",
+      "A disputed fine can't be put on a lien, so you don't have to pay it to protect your unit while the process runs.",
+      "Keep a copy of the letter and proof of when you sent it.",
+    ],
+    attach: [
+      "A copy of the fine notice you received.",
+      "The date, bylaw and amount exactly as the notice states them.",
+      "Anything that answers the complaint — photos, receipts, or your own dated notes.",
+    ],
+    ifNo: [
+      "If you haven't had one, request a hearing at a council meeting under s. 34.1.",
+      "Take the dispute to the Civil Resolution Tribunal — skipping a s. 135 step is the most common reason fines get overturned there.",
+    ],
+  },
+  {
+    id: "records",
+    title: "Request records (BC & Ontario)",
+    blurb:
+      "The letter makes the request and starts the clock. The pack adds what to ask for and what a refusal has to look like.",
+    packOnly: false,
+    checklist: [
+      "Put the request in writing and date it — the deadline runs from when the corporation receives it.",
+      "BC: records within 2 weeks, bylaws and rules within 1 week (ss. 35–36). Ontario: the board must respond within 30 days (s. 55).",
+      "Copies: BC inspection is free and copies cost at most $0.25 a page; Ontario core records delivered electronically are free.",
+      "Keep your copy of the request and proof of delivery — that's what the deadline is measured from.",
+    ],
+    attach: [
+      "A specific list of the records — name the documents and the date range you want.",
+      "Ontario: the request goes on the CAO's Request for Records form.",
+      "Your unit number and the address or email the reply should go to.",
+    ],
+    ifNo: [
+      "Ask for the refusal in writing, with reasons — a corporation that won't produce a record should have to say why.",
+      "BC: the Civil Resolution Tribunal can order the records produced.",
+      "Ontario: records disputes go to the Condominium Authority Tribunal.",
+    ],
+  },
+  {
+    id: "levy",
+    title: "Challenge a special levy / assessment (BC & Ontario)",
+    blurb:
+      "Pack-only letter. It asks for the vote record or board resolution and the share calculation — the two places levies go wrong.",
+    packOnly: true,
+    checklist: [
+      "Send the challenge before the levy's due date, so the dispute is on record before the money is late.",
+      "BC: check the vote — a levy needs a 3/4 vote at a general meeting (s. 108(2)). Ontario: there is no owner vote, so check the board's resolution instead.",
+      "Check the math yourself: BC, your unit entitlement ÷ the total unit entitlement × the levy. Ontario, your percentage share of the common expenses.",
+      "If you pay while challenging, say in the letter that you're paying under protest — in BC that keeps your account in good standing while the challenge is open.",
+      "Keep the levy notice, the meeting minutes and your own calculation together.",
+    ],
+    attach: [
+      "A copy of the levy or assessment notice you received.",
+      "Your own calculation of your share, showing where it differs from theirs.",
+      "The date and result of the vote (BC) or board meeting (Ontario) as you understand them, so they can confirm or correct it.",
+    ],
+    ifNo: [
+      "If they won't send the vote record, minutes or resolution, get them through a records request — the same deadlines apply.",
+      "BC: levy disputes can go to the Civil Resolution Tribunal.",
+      "Ontario: disputes the CAT can't hear go through mediation and then arbitration (s. 132).",
+    ],
+  },
+  {
+    id: "meeting",
+    title: "Requisition a meeting (BC & Ontario)",
+    blurb:
+      "Pack-only letter. It states the business and carries the signature block — the two things a requisition stands or falls on.",
+    packOnly: true,
+    checklist: [
+      "Count the signatures before you send: BC needs owners holding at least 20% of the votes (s. 43); Ontario needs owners of at least 15% of the units (s. 46).",
+      "Write the business to be discussed into the requisition itself, in the words you want dealt with — a vague requisition is easy to stall.",
+      "Watch for the meeting notice: BC general meetings need at least 2 weeks' written notice; Ontario uses a two-step notice (a preliminary notice, then the notice of meeting).",
+      "Keep a copy of the signed requisition and proof of when it was delivered.",
+    ],
+    attach: [
+      "The signature list — each owner's name, unit number and signature.",
+      "The exact wording of any resolution you want put to the meeting.",
+      "A cover note naming one owner the council or board can contact with questions.",
+    ],
+    ifNo: [
+      "Ask for the refusal in writing and keep it with your copy of the requisition.",
+      "BC: meeting disputes can go to the Civil Resolution Tribunal.",
+      "Ontario: from July 1, 2027 the CAT can also hear disputes about requisitioning or calling owners' meetings; until then, compliance disputes go through mediation and arbitration (s. 132).",
+    ],
+  },
+];
+
 /** Reserve-fund explainer content for /reserve-fund. */
 export const RESERVE_FUND = {
   bc: {

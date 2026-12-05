@@ -164,9 +164,9 @@ export function LetterTool() {
           </div>
           <p className="mt-5 text-sm text-muted">
             Draft wording — the document pack adds the special levy
-            challenge and meeting requisition letters, with
-            province-specific wording. General information, not legal
-            advice.
+            challenge and meeting requisition letters, plus a deadline
+            checklist for every letter, with province-specific wording.
+            General information, not legal advice.
           </p>
         </div>
 
