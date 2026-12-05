@@ -10,6 +10,17 @@ export const metadata: Metadata = {
 
 const VIDEOS = [
   {
+    slug: "meetings",
+    title: "Meetings are where the money decisions happen",
+    description:
+      "Budgets, levies, bylaws — they're all decided in that room. Skip the meeting and other people spend your money. Read the notice package before you go, and if you can't be there, send a proxy: an empty chair votes yes to whatever the room decides. And you don't have to wait for the annual meeting — in BC, owners with twenty percent of the votes can demand a special meeting in writing; in Ontario, fifteen percent of owners can requisition one.",
+    duration: "0:35",
+    src: "/videos/meetings.mp4",
+    poster: "/videos/meetings-poster.jpg",
+    ctaHref: "/meetings",
+    ctaLabel: "Read the meeting guide",
+  },
+  {
     slug: "writing-to-council",
     title: "The letter is what counts",
     description:
