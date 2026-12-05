@@ -10,6 +10,17 @@ export const metadata: Metadata = {
 
 const VIDEOS = [
   {
+    slug: "writing-to-council",
+    title: "The letter is what counts",
+    description:
+      "Arguing in the hallway gets you nowhere. Put it in writing: the date, the bylaw, the facts, and exactly what you're asking for. In BC, a written request can trigger a hearing with council. In Ontario, records requests and meeting requisitions all start on paper too. A calm, clear letter is the paper trail you need if it ever goes further.",
+    duration: "0:32",
+    src: "/videos/writing-to-council.mp4",
+    poster: "/videos/writing-to-council-poster.jpg",
+    ctaHref: "/letter",
+    ctaLabel: "Write your letter",
+  },
+  {
     slug: "reserve-fund",
     title: "Is your building saving enough?",
     description:

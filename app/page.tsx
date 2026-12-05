@@ -156,10 +156,10 @@ const PRICING = [
     per: "one-time",
     hot: true,
     features: [
-      "Fine dispute letter",
-      "Records request letter",
       "Special levy challenge letter",
       "Meeting requisition letter",
+      "Both exclusive to the pack — the free generator doesn't make them",
+      "Plus the fine dispute and records letters, all in one pack",
       "Province-specific wording",
     ],
     cta: "Get the document pack",
