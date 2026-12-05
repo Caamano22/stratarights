@@ -1,0 +1,100 @@
+import type { Metadata } from "next";
+import { MEETINGS, PROVINCES } from "@/lib/strata";
+
+export const metadata: Metadata = {
+  title: "Meeting guide — stratarights.ca",
+  description:
+    "AGMs, quorum, proxies and votes in British Columbia and Ontario — the numbers that decide whether a meeting can happen at all. Free. General information, not legal advice.",
+};
+
+export default function MeetingsPage() {
+  return (
+    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+      <h1 className="font-display text-4xl font-bold tracking-tight text-teal">
+        Meeting guide — AGMs, quorum, proxies, votes
+      </h1>
+      <p className="mt-2 max-w-2xl text-muted">
+        The numbers that decide whether a meeting can happen at all — and
+        whether the vote you lost was actually lost.
+      </p>
+
+      <div className="mt-8 overflow-x-auto rounded-2xl border border-line bg-white">
+        <table className="w-full min-w-[560px] text-left text-[15px]">
+          <thead>
+            <tr className="border-b border-line bg-teal-soft/60">
+              <th scope="col" className="px-5 py-3.5 font-bold text-teal">
+                Rule
+              </th>
+              <th scope="col" className="px-5 py-3.5 font-bold text-teal">
+                British Columbia
+              </th>
+              <th scope="col" className="px-5 py-3.5 font-bold text-teal">
+                Ontario
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {MEETINGS.map((row) => (
+              <tr key={row.label} className="border-b border-line last:border-0">
+                <th
+                  scope="row"
+                  className="px-5 py-3.5 align-top font-semibold text-ink"
+                >
+                  {row.label}
+                </th>
+                <td className="px-5 py-3.5 align-top text-muted">{row.bc}</td>
+                <td className="px-5 py-3.5 align-top text-muted">{row.on}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div className="mt-6 rounded-2xl border border-line bg-white p-6 sm:p-8">
+        <h2 className="font-display text-xl font-bold tracking-tight text-teal">
+          Changes coming in Ontario
+        </h2>
+        <ul className="mt-4 list-disc space-y-2.5 pl-5 text-[15px] leading-relaxed text-ink/90">
+          <li>
+            <strong>From December 31, 2026:</strong> requisitions follow a set
+            procedure with a mandatory CAO form, and the board has 20 days to
+            respond (O. Reg. 236/26).
+          </li>
+          <li>
+            <strong>From July 1, 2027:</strong> the Condominium Authority
+            Tribunal can hear disputes about requisitioning or calling
+            owners&apos; meetings — including whether the corporation held a
+            meeting it was required to hold, and whether the notices went out
+            on time. It will not hear disputes about what happens at the
+            meeting itself, or about advance voting, proxies or ballots. The
+            most the CAT can award in compensation also rises from $25,000 to
+            $50,000 on that date (O. Reg. 237/26).
+          </li>
+        </ul>
+        <p className="mt-6 text-sm text-muted">
+          General information, not legal advice. Check your own bylaws /
+          by-laws — they can change the defaults above. Confirm your situation
+          with the{" "}
+          <a
+            className="font-semibold text-teal underline underline-offset-2"
+            href={PROVINCES.BC.tribunalUrl}
+            target="_blank"
+            rel="noreferrer"
+          >
+            BC Civil Resolution Tribunal
+          </a>{" "}
+          or the{" "}
+          <a
+            className="font-semibold text-teal underline underline-offset-2"
+            href={PROVINCES.ON.tribunalUrl}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Ontario Condominium Authority Tribunal
+          </a>{" "}
+          before acting.
+        </p>
+      </div>
+    </div>
+  );
+}

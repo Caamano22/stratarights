@@ -1,0 +1,77 @@
+import type { Metadata } from "next";
+import { PROVINCES, RESERVE_FUND } from "@/lib/strata";
+
+export const metadata: Metadata = {
+  title: "Reserve fund explainer — stratarights.ca",
+  description:
+    "How to read a BC depreciation report or an Ontario reserve fund study, what “healthy” looks like, and the red flags. Free. General information, not legal advice.",
+};
+
+export default function ReserveFundPage() {
+  return (
+    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+      <h1 className="font-display text-4xl font-bold tracking-tight text-teal">
+        Reserve fund — how to read it
+      </h1>
+      <p className="mt-2 max-w-2xl text-muted">
+        The reserve fund is the building&apos;s savings for big repairs: roof,
+        windows, elevators, parkade membranes, boilers. The report that plans
+        it is different in each province — and it is the document that predicts
+        your next special levy.
+      </p>
+
+      <div className="mt-8 grid gap-4 lg:grid-cols-2">
+        {([RESERVE_FUND.bc, RESERVE_FUND.on] as const).map((panel) => (
+          <div
+            key={panel.title}
+            className="rounded-2xl border border-line bg-white p-6 sm:p-7"
+          >
+            <h2 className="font-display text-xl font-bold tracking-tight text-teal">
+              {panel.title}
+            </h2>
+            <ul className="mt-4 list-disc space-y-2.5 pl-5 text-[15px] leading-relaxed text-ink/90">
+              {panel.items.map((item, i) => (
+                <li key={i}>{item}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-6 rounded-2xl border border-line bg-white p-6 sm:p-8">
+        <h2 className="font-display text-xl font-bold tracking-tight text-teal">
+          Red flags in either province
+        </h2>
+        <ul className="mt-4 list-disc space-y-2.5 pl-5 text-[15px] leading-relaxed text-ink/90">
+          {RESERVE_FUND.redFlags.map((flag, i) => (
+            <li key={i}>{flag}</li>
+          ))}
+        </ul>
+        <p className="mt-6 text-sm text-muted">
+          General information, not legal advice. Confirm your situation with
+          the{" "}
+          <a
+            className="font-semibold text-teal underline underline-offset-2"
+            href={PROVINCES.BC.tribunalUrl}
+            target="_blank"
+            rel="noreferrer"
+          >
+            BC Civil Resolution Tribunal
+          </a>{" "}
+          or the{" "}
+          <a
+            className="font-semibold text-teal underline underline-offset-2"
+            href={PROVINCES.ON.tribunalUrl}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Ontario Condominium Authority Tribunal
+          </a>{" "}
+          before acting. If you&apos;re buying, the $39 pre-purchase review
+          reads the report for you and flags the levies and red flags in plain
+          language.
+        </p>
+      </div>
+    </div>
+  );
+}
