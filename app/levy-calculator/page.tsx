@@ -1,6 +1,8 @@
 import { Suspense } from "react";
+import Link from "next/link";
 import type { Metadata } from "next";
 import { LevyCalculatorTool } from "@/components/LevyCalculatorTool";
+import { VideoPlayer } from "@/components/VideoPlayer";
 import type { ProvinceId } from "@/lib/strata";
 
 export const metadata: Metadata = {
@@ -32,14 +34,43 @@ export default function LevyCalculatorPage({
   searchParams: Promise<{ province?: string }>;
 }) {
   return (
-    <Suspense
-      fallback={
-        <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
-          <p className="text-muted">Loading the levy calculator…</p>
+    <>
+      <section className="mx-auto max-w-5xl px-4 pt-10 sm:px-6">
+        <div className="rounded-2xl border border-line bg-white p-5 sm:p-6">
+          <h2 className="font-display text-2xl font-bold tracking-tight text-teal">
+            Watch: A special levy lands in your mailbox
+          </h2>
+          <div className="mx-auto mt-5 w-full max-w-[300px]">
+            <VideoPlayer
+              src="/videos/special-levy.mp4"
+              poster="/videos/special-levy-poster.jpg"
+              label="Video: Your strata is charging you a special levy — can they do that?"
+            />
+          </div>
+          <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-muted">
+            In BC a special levy needs a three-quarter vote of owners.
+            Ignore one that passed, and the strata can put a lien on your
+            unit.
+          </p>
+          <p className="mt-2 text-sm">
+            <Link
+              href="/videos"
+              className="font-bold text-accent-dark underline underline-offset-2 hover:text-teal"
+            >
+              See all videos →
+            </Link>
+          </p>
         </div>
-      }
-    >
-      <CalculatorLoader searchParams={searchParams} />
-    </Suspense>
+      </section>
+      <Suspense
+        fallback={
+          <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+            <p className="text-muted">Loading the levy calculator…</p>
+          </div>
+        }
+      >
+        <CalculatorLoader searchParams={searchParams} />
+      </Suspense>
+    </>
   );
 }

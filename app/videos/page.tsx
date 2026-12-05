@@ -10,6 +10,17 @@ export const metadata: Metadata = {
 
 const VIDEOS = [
   {
+    slug: "special-levy",
+    title: "A special levy lands in your mailbox",
+    description:
+      "In BC, a special levy only stands if the owners voted for it — it needs a three-quarter vote. If it passed, you have to pay; ignore it, and the strata can put a lien on your unit. In Ontario, boards can levy a special assessment without a vote — so your protection is asking exactly what the money is for. Either way, check the math before you pay.",
+    duration: "0:38",
+    src: "/videos/special-levy.mp4",
+    poster: "/videos/special-levy-poster.jpg",
+    ctaHref: "/levy-calculator",
+    ctaLabel: "Run your share",
+  },
+  {
     slug: "can-strata-fine-me",
     title: "Can your strata fine me?",
     description:
