@@ -52,6 +52,9 @@ export function Footer() {
           is the companion question-and-answer site.
         </p>
         <p className="mt-6 text-xs text-muted">
+          StrataRights is a Caamo Labs project.
+        </p>
+        <p className="mt-2 text-xs text-muted">
           © 2026 stratarights.ca — Own your unit. Know your building.
         </p>
       </div>
