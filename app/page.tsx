@@ -76,6 +76,16 @@ const GUIDES = [
     title: "How to dispute a strata fine in BC",
     body: "The section 135 steps, the hearing, and the Civil Resolution Tribunal if it fails.",
   },
+  {
+    href: "/bylaw-enforcement",
+    title: "How bylaw enforcement is supposed to work",
+    body: "For councils: the warnings, the hearing, and the fine limits that make a fine stand. For owners: the same checklist, to measure a fine against.",
+  },
+  {
+    href: "/renting-out-your-unit",
+    title: "Renting out your unit",
+    body: "BC can't ban long-term rentals — but a Form K is still required. Ontario's section 83 notice is due within 10 days.",
+  },
 ];
 
 const HOW_IT_WORKS = [

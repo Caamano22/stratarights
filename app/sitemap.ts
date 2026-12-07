@@ -7,6 +7,7 @@ const SITE_URL = "https://stratarights.ca";
 // Launch date for the original routes; content-page date for the guides.
 const LAST_MODIFIED_LAUNCH = "2026-12-04";
 const LAST_MODIFIED_GUIDES = "2026-12-05";
+const LAST_MODIFIED_GUIDES_2 = "2026-12-07";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes: Array<{
@@ -29,6 +30,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/condo-status-certificate-ontario", priority: 0.7, changeFrequency: "monthly", lastModified: LAST_MODIFIED_GUIDES },
     { path: "/bc-strata-depreciation-report", priority: 0.7, changeFrequency: "monthly", lastModified: LAST_MODIFIED_GUIDES },
     { path: "/dispute-strata-fine-bc", priority: 0.7, changeFrequency: "monthly", lastModified: LAST_MODIFIED_GUIDES },
+    { path: "/bylaw-enforcement", priority: 0.7, changeFrequency: "monthly", lastModified: LAST_MODIFIED_GUIDES_2 },
+    { path: "/renting-out-your-unit", priority: 0.7, changeFrequency: "monthly", lastModified: LAST_MODIFIED_GUIDES_2 },
   ];
 
   return routes.map(({ path, priority, changeFrequency, lastModified }) => ({
