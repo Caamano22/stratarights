@@ -31,10 +31,16 @@ export interface Entitlements {
   sessions: string[];
 }
 
-const EMPTY: Entitlements = {
-  pack: false,
-  sessions: [],
-};
+// A factory, not a shared constant: grantPack() mutates the object
+// it is given, so every caller must get a fresh empty entitlements
+// object. Returning one shared EMPTY would let a grant on a warm
+// server instance leak into later cookie-less requests.
+function emptyEntitlements(): Entitlements {
+  return {
+    pack: false,
+    sessions: [],
+  };
+}
 
 function signingKey(): string | null {
   return process.env.STRIPE_SECRET_KEY ?? null;
@@ -50,7 +56,7 @@ function encode(ent: Entitlements, key: string): string {
 
 function decode(raw: string, key: string): Entitlements {
   const dot = raw.lastIndexOf(".");
-  if (dot <= 0) return EMPTY;
+  if (dot <= 0) return emptyEntitlements();
   const payload = raw.slice(0, dot);
   const sig = raw.slice(dot + 1);
   const expected = createHmac("sha256", key)
@@ -58,7 +64,7 @@ function decode(raw: string, key: string): Entitlements {
     .digest("base64url");
   const a = Buffer.from(sig);
   const b = Buffer.from(expected);
-  if (a.length !== b.length || !timingSafeEqual(a, b)) return EMPTY;
+  if (a.length !== b.length || !timingSafeEqual(a, b)) return emptyEntitlements();
   try {
     const parsed = JSON.parse(
       Buffer.from(payload, "base64url").toString("utf8"),
@@ -70,11 +76,11 @@ function decode(raw: string, key: string): Entitlements {
       !Array.isArray(parsed.sessions) ||
       !parsed.sessions.every((s) => typeof s === "string")
     ) {
-      return EMPTY;
+      return emptyEntitlements();
     }
     return { pack: parsed.pack, sessions: parsed.sessions };
   } catch {
-    return EMPTY;
+    return emptyEntitlements();
   }
 }
 
@@ -86,9 +92,9 @@ export async function getEntitlements(): Promise<Entitlements> {
   // entitlement check as "no pack" and serve that forever.
   const store = await cookies();
   const key = signingKey();
-  if (!key) return EMPTY;
+  if (!key) return emptyEntitlements();
   const raw = store.get(COOKIE_NAME)?.value;
-  if (!raw) return EMPTY;
+  if (!raw) return emptyEntitlements();
   return decode(raw, key);
 }
 
