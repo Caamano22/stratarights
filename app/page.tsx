@@ -164,6 +164,7 @@ const PRICING = [
       "Province-specific wording",
     ],
     cta: "Get the document pack",
+    checkout: true,
   },
   {
     name: "Pre-purchase review",
@@ -465,7 +466,9 @@ export default function Home() {
                 </ul>
                 <div className="mt-5">
                   {tier.cta ? (
-                    <UpgradeButton>{tier.cta}</UpgradeButton>
+                    <UpgradeButton checkout={tier.checkout ?? false}>
+                      {tier.cta}
+                    </UpgradeButton>
                   ) : (
                     <Link
                       href="/checker"
@@ -479,9 +482,10 @@ export default function Home() {
             ))}
           </div>
           <p className="mt-6 text-sm text-muted">
-            Checkout is coming soon — the paid tiers show a notice instead of
-            a payment form until Stripe is connected. Nothing is charged
-            today. The review is the stronger product here: a buyer about to
+            The document pack is a one-time $15 payment through Stripe. The
+            pre-purchase review is coming soon — its button shows a notice
+            instead of a payment form for now. The review is the stronger
+            product here: a buyer about to
             spend $500,000+ on a condo will pay $39 for a second pair of eyes
             on the documents before the offer goes firm. Looking for tenancy
             answers?{" "}

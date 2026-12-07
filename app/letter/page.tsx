@@ -1,7 +1,9 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { LetterTool } from "@/components/LetterTool";
 import { VideoPlayer } from "@/components/VideoPlayer";
+import { getEntitlements, hasPack } from "@/lib/entitlements";
 
 export const metadata: Metadata = {
   title: "Letter generator — stratarights.ca",
@@ -9,7 +11,11 @@ export const metadata: Metadata = {
     "Write a dated, keep-a-copy letter to your strata council or condo board — dispute a fine or request records, citing the section and deadline for BC or Ontario. Free. General information, not legal advice.",
 };
 
-export default function LetterPage() {
+export default function LetterPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ type?: string | string[] }>;
+}) {
   return (
     <>
       <section className="mx-auto max-w-5xl px-4 pt-10 sm:px-6">
@@ -39,7 +45,29 @@ export default function LetterPage() {
           </p>
         </div>
       </section>
-      <LetterTool />
+      <Suspense fallback={<LetterTool />}>
+        <LetterToolSection searchParams={searchParams} />
+      </Suspense>
     </>
   );
+}
+
+/**
+ * The entitlement check reads the signed sr_ent cookie, which is
+ * request-time data — with Cache Components on, it lives behind the
+ * Suspense boundary above so the rest of the page still prerenders.
+ * The pack flag is decided here, on the server, and passed down to
+ * the client tool; the tool never decides ownership itself.
+ */
+async function LetterToolSection({
+  searchParams,
+}: {
+  searchParams: Promise<{ type?: string | string[] }>;
+}) {
+  const [ent, params] = await Promise.all([
+    getEntitlements(),
+    searchParams,
+  ]);
+  const type = typeof params.type === "string" ? params.type : undefined;
+  return <LetterTool hasPack={hasPack(ent)} initialType={type} />;
 }

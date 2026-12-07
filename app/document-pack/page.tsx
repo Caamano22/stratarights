@@ -1,7 +1,9 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { UpgradeButton } from "@/components/UpgradeButton";
-import { PACK_EXTRAS } from "@/lib/strata";
+import { PACK_EXTRAS, PACK_LETTER_TYPES } from "@/lib/strata";
+import { getEntitlements, hasPack } from "@/lib/entitlements";
 
 export const metadata: Metadata = {
   title: "Document pack — stratarights.ca",
@@ -113,38 +115,91 @@ export default function DocumentPackPage() {
           </p>
         </div>
 
-        <div className="rounded-2xl border-2 border-teal bg-bg p-6 sm:p-7">
-          <h2 className="font-display text-xl font-bold tracking-tight text-teal">
-            Get the pack
-          </h2>
-          <p className="mt-2">
-            <span className="font-display text-4xl font-bold text-teal">$15</span>{" "}
-            <span className="text-sm text-muted">one-time</span>
-          </p>
-          <ul className="mt-4 space-y-2 text-sm text-muted">
-            <li className="border-t border-line pt-2">
-              Special levy challenge letter (BC &amp; Ontario)
-            </li>
-            <li className="border-t border-line pt-2">
-              Meeting requisition letter (BC &amp; Ontario)
-            </li>
-            <li className="border-t border-line pt-2">
-              Fine dispute and records letters, with the extras added
-            </li>
-            <li className="border-t border-line pt-2">
-              A deadline checklist, attachment list and next steps for every
-              letter
-            </li>
-          </ul>
-          <div className="mt-5">
-            <UpgradeButton>Get the document pack</UpgradeButton>
-          </div>
-          <p className="mt-4 text-sm text-muted">
-            General information, not legal advice. If your dispute is worth
-            real money, a lawyer&apos;s hour costs less than a lost levy.
-          </p>
-        </div>
+        <Suspense fallback={<BuyCard />}>
+          <PackPurchaseCard />
+        </Suspense>
       </div>
+    </div>
+  );
+}
+
+function BuyCard() {
+  return (
+    <div className="rounded-2xl border-2 border-teal bg-bg p-6 sm:p-7">
+      <h2 className="font-display text-xl font-bold tracking-tight text-teal">
+        Get the pack
+      </h2>
+      <p className="mt-2">
+        <span className="font-display text-4xl font-bold text-teal">$15</span>{" "}
+        <span className="text-sm text-muted">one-time</span>
+      </p>
+      <ul className="mt-4 space-y-2 text-sm text-muted">
+        <li className="border-t border-line pt-2">
+          Special levy challenge letter (BC &amp; Ontario)
+        </li>
+        <li className="border-t border-line pt-2">
+          Meeting requisition letter (BC &amp; Ontario)
+        </li>
+        <li className="border-t border-line pt-2">
+          Fine dispute and records letters, with the extras added
+        </li>
+        <li className="border-t border-line pt-2">
+          A deadline checklist, attachment list and next steps for every
+          letter
+        </li>
+      </ul>
+      <div className="mt-5">
+        <UpgradeButton checkout>Get the document pack</UpgradeButton>
+      </div>
+      <p className="mt-4 text-sm text-muted">
+        General information, not legal advice. If your dispute is worth
+        real money, a lawyer&apos;s hour costs less than a lost levy.
+      </p>
+    </div>
+  );
+}
+
+/**
+ * The buy card, swapped for an owned state when the visitor's signed
+ * sr_ent cookie says they already bought the pack. Reading the cookie
+ * is request-time data, so with Cache Components on this lives behind
+ * the Suspense boundary above (the buy card is the fallback — the
+ * right default for everyone who hasn't bought).
+ */
+async function PackPurchaseCard() {
+  const ent = await getEntitlements();
+  if (!hasPack(ent)) return <BuyCard />;
+  return (
+    <div className="rounded-2xl border-2 border-teal bg-bg p-6 sm:p-7">
+      <h2 className="font-display text-xl font-bold tracking-tight text-teal">
+        You own the document pack
+      </h2>
+      <p className="mt-2 text-[15px] leading-relaxed text-muted">
+        The pack is unlocked in this browser. The two pack-only letters
+        are in the letter generator, ready to fill in:
+      </p>
+      <ul className="mt-4 space-y-2 text-sm text-muted">
+        {PACK_LETTER_TYPES.map((t) => (
+          <li key={t.id} className="border-t border-line pt-2">
+            <Link
+              href={`/letter?type=${t.id}`}
+              className="font-bold text-accent-dark underline underline-offset-2 hover:text-teal"
+            >
+              {t.title}
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-4 text-sm text-muted">
+        The deadline checklists, attachment lists and next steps for all
+        four letters are in the cards above. The pack lives in this
+        browser — it doesn&apos;t follow you to another device, and
+        clearing cookies clears it.
+      </p>
+      <p className="mt-4 text-sm text-muted">
+        General information, not legal advice. If your dispute is worth
+        real money, a lawyer&apos;s hour costs less than a lost levy.
+      </p>
     </div>
   );
 }
