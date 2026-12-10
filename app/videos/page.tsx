@@ -10,6 +10,17 @@ export const metadata: Metadata = {
 
 const VIDEOS = [
   {
+    slug: "insurance-deductible",
+    title: "Your dishwasher hose broke. Who pays the deductible?",
+    description:
+      "You did nothing wrong — can you still owe the building's insurance deductible? Sometimes, yes. In BC, the deductible is a common expense first, but the strata can recover it from an owner responsible for the loss, even without negligence. In Ontario, it is generally the lesser of the repair cost and the deductible when someone in the unit caused the damage, and a by-law can extend the circumstances. Either way, check your condo policy, the building's deductible and bylaws, and the cause report and amount.",
+    duration: "0:40",
+    src: "/videos/insurance-deductible.mp4",
+    poster: "/videos/insurance-deductible-poster.jpg",
+    ctaHref: "/strata-insurance-deductible",
+    ctaLabel: "Read the deductible guide",
+  },
+  {
     slug: "meetings",
     title: "Meetings are where the money decisions happen",
     description:

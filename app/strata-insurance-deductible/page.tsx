@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { VideoPlayer } from "@/components/VideoPlayer";
 import { PROVINCES } from "@/lib/strata";
 
 export const metadata: Metadata = {
@@ -38,6 +39,33 @@ export default function StrataInsuranceDeductiblePage() {
         turns on the Act, the building&apos;s documents, and proof of where
         the damage came from.
       </p>
+
+      <div className="mt-8 rounded-2xl border border-line bg-white p-5 sm:p-6">
+        <h2 className="font-display text-2xl font-bold tracking-tight text-teal">
+          Watch: Your dishwasher hose broke. Who pays the deductible?
+        </h2>
+        <div className="mx-auto mt-5 w-full max-w-[300px]">
+          <VideoPlayer
+            src="/videos/insurance-deductible.mp4"
+            poster="/videos/insurance-deductible-poster.jpg"
+            label="Video: Who pays the strata or condo insurance deductible when damage starts in a unit?"
+          />
+        </div>
+        <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-muted">
+          In BC the deductible is a common expense first, but the strata can
+          recover it from an owner responsible for the loss — even without
+          negligence. In Ontario it is generally the lesser of the repair
+          cost and the deductible, and a by-law can extend the circumstances.
+        </p>
+        <p className="mt-2 text-sm">
+          <Link
+            href="/videos"
+            className="font-bold text-accent-dark underline underline-offset-2 hover:text-teal"
+          >
+            See all videos →
+          </Link>
+        </p>
+      </div>
 
       <div className="mt-8 grid gap-4 lg:grid-cols-2">
         {/* BC */}
