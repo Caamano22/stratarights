@@ -86,6 +86,11 @@ const GUIDES = [
     title: "Renting out your unit",
     body: "BC can't ban long-term rentals — but a Form K is still required. Ontario's section 83 notice is due within 10 days.",
   },
+  {
+    href: "/strata-insurance-deductible",
+    title: "Who pays the insurance deductible?",
+    body: "The building shares it first. When BC's section 158 or Ontario's section 105 can put it on one unit, and the proof each side needs.",
+  },
 ];
 
 const HOW_IT_WORKS = [

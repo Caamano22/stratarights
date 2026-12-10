@@ -399,7 +399,7 @@ export const PROVINCES: Record<ProvinceId, Province> = {
             heading: "The exception — a responsible owner (s. 158(2))",
             items: [
               "The Act lets the strata sue an owner to recover the deductible where that owner is responsible for the loss or damage. It is the owner's liability in full — not divided by unit entitlement.",
-              "Responsibility is not automatic. The Act allows recovery from an owner who is responsible; it does not make an owner responsible merely because the water started in their lot. It usually turns on negligence, or on a bylaw that validly imposes the cost.",
+              "Responsibility does not require fault. The BC government notes an owner can be deemed responsible even if not at fault or negligent — for example, where a dishwasher hose in the unit breaks and damages common property or other lots. The facts and any valid deductible bylaw still matter, so the paper trail counts for both sides.",
               "A deductible chargeback on its own can't be put on a lien — it is not on the list in s. 116. The strata has to establish the owner's responsibility, usually through the Civil Resolution Tribunal or the courts, or rely on a valid chargeback bylaw or a s. 133 process.",
               "No owner vote is needed to pay a deductible: s. 158(3) says no owner approval is required for a special levy or a contingency reserve fund expenditure to cover a deductible the strata must pay.",
             ],
