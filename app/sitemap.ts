@@ -30,6 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/bylaw-enforcement", priority: 0.7, changeFrequency: "monthly", lastModified: "2026-12-11" },
     { path: "/renting-out-your-unit", priority: 0.7, changeFrequency: "monthly", lastModified: "2026-12-11" },
     { path: "/strata-insurance-deductible", priority: 0.7, changeFrequency: "monthly", lastModified: "2026-12-11" },
+    { path: "/strata-agm-guide-bc", priority: 0.7, changeFrequency: "monthly", lastModified: "2026-12-11" },
   ];
 
   return routes.map(({ path, priority, changeFrequency, lastModified }) => ({

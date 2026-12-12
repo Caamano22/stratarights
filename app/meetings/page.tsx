@@ -129,7 +129,7 @@ export default function MeetingsPage() {
       </div>
     </div>
       <RelatedLinks
-        links={[{ href: "/strata-special-levy-bc", label: "BC strata special levy: the vote and your share" }, { href: "/bylaw-enforcement", label: "Strata bylaw enforcement" }, { href: "/checker", label: "Strata rules checker" }]}
+        links={[{ href: "/strata-agm-guide-bc", label: "BC strata AGM walkthrough: notice package, budget and prep" }, { href: "/strata-special-levy-bc", label: "BC strata special levy: the vote and your share" }, { href: "/bylaw-enforcement", label: "Strata bylaw enforcement" }, { href: "/checker", label: "Strata rules checker" }]}
       />
     </>
   );
