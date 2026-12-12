@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { FaqSchema } from "@/components/FaqSchema";
 import { PROVINCES } from "@/lib/strata";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/renting-out-your-unit" },
   title:
-    "Renting out your strata or condo unit: the BC and Ontario rules — stratarights.ca",
+    "Renting Out Your Strata or Condo Unit in BC & Ontario",
   description:
     "You can rent out your unit in both provinces. In BC, rental-restriction bylaws have been invalid since November 24, 2022 — but a Form K is still required. In Ontario, the section 83 notice is due within 10 days. The rules and the paperwork. Free. General information, not legal advice.",
 };
@@ -27,6 +29,7 @@ const FAQS: { q: string; a: string }[] = [
 export default function RentingOutYourUnitPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+      <FaqSchema faqs={FAQS} />
       <h1 className="font-display text-4xl font-bold tracking-tight text-teal">
         Renting out your unit
       </h1>

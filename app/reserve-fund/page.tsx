@@ -1,10 +1,12 @@
 import Link from "next/link";
+import { RelatedLinks } from "@/components/RelatedLinks";
 import type { Metadata } from "next";
 import { VideoPlayer } from "@/components/VideoPlayer";
 import { PROVINCES, RESERVE_FUND } from "@/lib/strata";
 
 export const metadata: Metadata = {
-  title: "Reserve fund explainer — stratarights.ca",
+  alternates: { canonical: "/reserve-fund" },
+  title: "How to Read a Depreciation Report or Reserve Fund Study",
   description:
     "How to read a BC depreciation report or an Ontario reserve fund study, what “healthy” looks like, and the red flags. Free. General information, not legal advice.",
 };
@@ -103,6 +105,9 @@ export default function ReserveFundPage() {
         </p>
       </div>
     </div>
+      <RelatedLinks
+        links={[{ href: "/bc-strata-depreciation-report", label: "BC strata depreciation report: how to read it" }, { href: "/strata-special-levy-bc", label: "BC strata special levy" }, { href: "/levy-calculator", label: "Special levy calculator" }]}
+      />
     </>
   );
 }

@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { FaqSchema } from "@/components/FaqSchema";
 import { PROVINCES, RESERVE_FUND } from "@/lib/strata";
 
 export const metadata: Metadata = {
-  title: "BC strata depreciation report: what it is, who writes it, and the red flags — stratarights.ca",
+  alternates: { canonical: "/bc-strata-depreciation-report" },
+  title: "BC Strata Depreciation Report: How to Read It",
   description:
     "Every BC strata with 5+ lots needs a depreciation report every 5 years: a 30-year plan for the building's big repairs. What it contains, who can write it, and what 'healthy' looks like. Free. General information, not legal advice.",
 };
@@ -26,6 +28,7 @@ const FAQS: { q: string; a: string }[] = [
 export default function BcStrataDepreciationReportPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+      <FaqSchema faqs={FAQS} />
       <h1 className="font-display text-4xl font-bold tracking-tight text-teal">
         BC strata depreciation report — what it is and how to read it
       </h1>

@@ -6,6 +6,8 @@ import { getStripe, verifyPackCheckoutSession } from "@/lib/stripe";
 import { PACK_LETTER_TYPES } from "@/lib/strata";
 
 export const metadata: Metadata = {
+  // Post-checkout confirmation: never index it.
+  robots: { index: false, follow: false },
   title: "Document pack — payment confirmed — stratarights.ca",
   description:
     "Your StrataRights document pack purchase confirmation. The special levy challenge and meeting requisition letters are unlocked in the letter generator.",

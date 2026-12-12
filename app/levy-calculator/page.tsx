@@ -1,12 +1,14 @@
 import { Suspense } from "react";
 import Link from "next/link";
+import { RelatedLinks } from "@/components/RelatedLinks";
 import type { Metadata } from "next";
 import { LevyCalculatorTool } from "@/components/LevyCalculatorTool";
 import { VideoPlayer } from "@/components/VideoPlayer";
 import type { ProvinceId } from "@/lib/strata";
 
 export const metadata: Metadata = {
-  title: "Special levy calculator — stratarights.ca",
+  alternates: { canonical: "/levy-calculator" },
+  title: "BC Special Levy Calculator — Work Out Your Share",
   description:
     "Work out your share of a special levy: by unit entitlement in British Columbia, or by your share of common expenses in Ontario. Free. General information, not legal advice.",
 };
@@ -71,6 +73,9 @@ export default function LevyCalculatorPage({
       >
         <CalculatorLoader searchParams={searchParams} />
       </Suspense>
+      <RelatedLinks
+        links={[{ href: "/strata-special-levy-bc", label: "BC strata special levy: the vote and your share" }, { href: "/bc-strata-depreciation-report", label: "BC strata depreciation report" }, { href: "/reserve-fund", label: "How to read a reserve fund report" }]}
+      />
     </>
   );
 }

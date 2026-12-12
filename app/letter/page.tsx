@@ -1,12 +1,14 @@
 import { Suspense } from "react";
 import Link from "next/link";
+import { RelatedLinks } from "@/components/RelatedLinks";
 import type { Metadata } from "next";
 import { LetterTool } from "@/components/LetterTool";
 import { VideoPlayer } from "@/components/VideoPlayer";
 import { getEntitlements, hasPack } from "@/lib/entitlements";
 
 export const metadata: Metadata = {
-  title: "Letter generator — stratarights.ca",
+  alternates: { canonical: "/letter" },
+  title: "Letter to Strata Council Generator — Free",
   description:
     "Write a dated, keep-a-copy letter to your strata council or condo board — dispute a fine or request records, citing the section and deadline for BC or Ontario. Free. General information, not legal advice.",
 };
@@ -48,6 +50,9 @@ export default function LetterPage({
       <Suspense fallback={<LetterTool />}>
         <LetterToolSection searchParams={searchParams} />
       </Suspense>
+      <RelatedLinks
+        links={[{ href: "/dispute-strata-fine-bc", label: "How to dispute a strata fine in BC" }, { href: "/can-my-strata-fine-me", label: "Can my strata fine me?" }, { href: "/document-pack", label: "Strata & condo letter templates — the $15 document pack" }]}
+      />
     </>
   );
 }

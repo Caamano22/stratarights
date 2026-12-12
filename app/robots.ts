@@ -5,7 +5,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
+      disallow: "/api/",
     },
-    sitemap: "https://stratarights.ca/sitemap.xml",
+    sitemap: "https://www.stratarights.ca/sitemap.xml",
   };
 }

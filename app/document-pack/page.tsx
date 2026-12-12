@@ -6,7 +6,8 @@ import { PACK_EXTRAS, PACK_LETTER_TYPES } from "@/lib/strata";
 import { getEntitlements, hasPack } from "@/lib/entitlements";
 
 export const metadata: Metadata = {
-  title: "Document pack — stratarights.ca",
+  alternates: { canonical: "/document-pack" },
+  title: "Strata & Condo Letter Templates — $15 Document Pack",
   description:
     "Four letters for strata and condo owners in BC and Ontario — including the special levy challenge and meeting requisition letters the free generator doesn't make — each with a deadline checklist, an attachment list, and next steps if council says no. $15 one-time. General information, not legal advice.",
 };

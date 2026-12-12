@@ -19,9 +19,9 @@ export const metadata: Metadata = {
   title: "stratarights.ca — Own your unit. Know your building.",
   description:
     "Plain-language strata and condo tools for British Columbia and Ontario: check what your strata can do, work out a special levy, read a reserve fund report, and write a letter. General information, not legal advice. Free to use.",
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? "https://stratarights.ca",
-  ),
+  // www is the canonical host (the apex 308-redirects to it); hard-coded
+  // so canonicals never resolve against the redirecting apex.
+  metadataBase: new URL("https://www.stratarights.ca"),
   openGraph: {
     title: "stratarights.ca — Own your unit. Know your building.",
     description:

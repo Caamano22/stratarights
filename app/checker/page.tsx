@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
+import { RelatedLinks } from "@/components/RelatedLinks";
 import type { Metadata } from "next";
 import { CheckerTool } from "@/components/CheckerTool";
 import { VideoPlayer } from "@/components/VideoPlayer";
@@ -10,9 +11,10 @@ import {
 } from "@/lib/strata";
 
 export const metadata: Metadata = {
-  title: "Can my strata do this? — stratarights.ca",
+  alternates: { canonical: "/checker" },
+  title: "Strata Rules in BC: Can My Strata Do This?",
   description:
-    "Pick your province and situation — fines, pets, noise, parking, rentals, renovations, EV charger, short-term rentals, insurance, records — and get the rule in plain language, the deadline that matters, and what to do today. Free. General information, not legal advice.",
+    "Check the strata rules in BC and condo rules in Ontario — fines, pets, noise, parking, rentals, renovations, records — in plain language, with the deadline and your next step. Free.",
 };
 
 function isSituation(v: string | undefined): v is SituationId {
@@ -82,6 +84,9 @@ export default function CheckerPage({
       >
         <CheckerLoader searchParams={searchParams} />
       </Suspense>
+      <RelatedLinks
+        links={[{ href: "/can-my-strata-fine-me", label: "Can my strata fine me in BC?" }, { href: "/bylaw-enforcement", label: "Strata bylaw enforcement in BC & Ontario" }, { href: "/renting-out-your-unit", label: "Renting out your strata or condo unit" }, { href: "/strata-insurance-deductible", label: "Who pays the strata insurance deductible?" }]}
+      />
     </>
   );
 }

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { HeroPicker } from "@/components/HeroPicker";
 import { UpgradeButton } from "@/components/UpgradeButton";
@@ -10,6 +11,11 @@ import {
   SituationIcon,
 } from "@/components/icons";
 import { FAQ, PROVINCES, SITUATIONS } from "@/lib/strata";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+  title: "BC Strata & Ontario Condo Rights | StrataRights",
+};
 
 const TOOLS = [
   {
@@ -497,7 +503,14 @@ export default function Home() {
             ))}
           </div>
           <p className="mt-6 text-sm text-muted">
-            The document pack is a one-time $15 payment through Stripe. The
+            The{" "}
+            <Link
+              href="/document-pack"
+              className="font-semibold text-teal underline underline-offset-2"
+            >
+              document pack
+            </Link>{" "}
+            is a one-time $15 payment through Stripe. The
             pre-purchase review is coming soon — its button shows a notice
             instead of a payment form for now. The review is the stronger
             product here: a buyer about to

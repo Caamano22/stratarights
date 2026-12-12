@@ -3,7 +3,8 @@ import type { Metadata } from "next";
 import { VideoPlayer } from "@/components/VideoPlayer";
 
 export const metadata: Metadata = {
-  title: "Videos — stratarights.ca",
+  alternates: { canonical: "/videos" },
+  title: "BC Strata & Ontario Condo Rights Videos",
   description:
     "Short videos that explain your strata and condo rights in plain language — BC and Ontario. Watch a rule in under a minute, then use the tool it points to. General information, not legal advice.",
 };

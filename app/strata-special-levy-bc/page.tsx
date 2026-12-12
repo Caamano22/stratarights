@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { FaqSchema } from "@/components/FaqSchema";
 import { PROVINCES } from "@/lib/strata";
 
 export const metadata: Metadata = {
-  title: "BC strata special levy: how it works, the vote, and your share — stratarights.ca",
+  alternates: { canonical: "/strata-special-levy-bc" },
+  title: "BC Strata Special Levy: The Vote and Your Share",
   description:
     "A BC special levy needs a 3/4 vote at a general meeting, and your share follows unit entitlement. What the resolution must state, what happens if you don't pay, and how to work out your share. Free. General information, not legal advice.",
 };
@@ -26,6 +28,7 @@ const FAQS: { q: string; a: string }[] = [
 export default function StrataSpecialLevyBcPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+      <FaqSchema faqs={FAQS} />
       <h1 className="font-display text-4xl font-bold tracking-tight text-teal">
         Special levy in BC — the vote, your share, and what happens if you
         don&apos;t pay

@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { FaqSchema } from "@/components/FaqSchema";
 import { PROVINCES } from "@/lib/strata";
 
 export const metadata: Metadata = {
-  title: "Ontario condo status certificate: what it is and what to check — stratarights.ca",
+  alternates: { canonical: "/condo-status-certificate-ontario" },
+  title: "Ontario Condo Status Certificate: What to Check",
   description:
     "The status certificate is the document that tells you what you're really buying: fees, arrears, reserve fund, lawsuits. Max $100, within 10 days, and it binds the corporation. Free. General information, not legal advice.",
 };
@@ -26,6 +28,7 @@ const FAQS: { q: string; a: string }[] = [
 export default function CondoStatusCertificateOntarioPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+      <FaqSchema faqs={FAQS} />
       <h1 className="font-display text-4xl font-bold tracking-tight text-teal">
         Ontario condo status certificate — what it is and what to check
       </h1>

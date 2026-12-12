@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { FaqSchema } from "@/components/FaqSchema";
 import { PROVINCES } from "@/lib/strata";
 
 export const metadata: Metadata = {
-  title: "How to dispute a strata fine in BC: the s. 135 steps and the CRT — stratarights.ca",
+  alternates: { canonical: "/dispute-strata-fine-bc" },
+  title: "How to Dispute a Strata Fine in BC",
   description:
     "A BC strata fine can be overturned if the section 135 procedure wasn't followed. Ask for the particulars and a hearing in writing, then the Civil Resolution Tribunal. Free. General information, not legal advice.",
 };
@@ -26,6 +28,7 @@ const FAQS: { q: string; a: string }[] = [
 export default function DisputeStrataFineBcPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+      <FaqSchema faqs={FAQS} />
       <h1 className="font-display text-4xl font-bold tracking-tight text-teal">
         How to dispute a strata fine in BC
       </h1>

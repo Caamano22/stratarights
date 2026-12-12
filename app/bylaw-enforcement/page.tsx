@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { FaqSchema } from "@/components/FaqSchema";
 import { PROVINCES } from "@/lib/strata";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/bylaw-enforcement" },
   title:
-    "Before your strata fines you: how bylaw enforcement is supposed to work in BC and Ontario — stratarights.ca",
+    "Strata Bylaw Enforcement in BC & Ontario",
   description:
     "Bylaw enforcement is a procedure, and fines imposed without it get overturned. BC's section 135 steps and fine limits, and Ontario's no-fine compliance route — for councils doing it right and owners checking it was done right. Free. General information, not legal advice.",
 };
@@ -27,6 +29,7 @@ const FAQS: { q: string; a: string }[] = [
 export default function BylawEnforcementPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+      <FaqSchema faqs={FAQS} />
       <h1 className="font-display text-4xl font-bold tracking-tight text-teal">
         Before your strata fines you: how bylaw enforcement is supposed to
         work

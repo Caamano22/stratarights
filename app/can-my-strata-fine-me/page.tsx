@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { FaqSchema } from "@/components/FaqSchema";
 import { PROVINCES } from "@/lib/strata";
 
 export const metadata: Metadata = {
-  title: "Can my strata fine me? BC vs Ontario — stratarights.ca",
+  alternates: { canonical: "/can-my-strata-fine-me" },
+  title: "Can My Strata Fine Me in BC? Ontario Condo Fines",
   description:
-    "In BC, yes — up to $200 per bylaw breach — but only if the strata follows the section 135 procedure. In Ontario, condo corporations have no general power to fine. The rules, the procedure, and what to do if you're fined. Free. General information, not legal advice.",
+    "In BC, yes — up to $200 per bylaw breach, and only if the strata follows the section 135 procedure. In Ontario, condo corporations have no general power to fine.",
 };
 
 const FAQS: { q: string; a: string }[] = [
@@ -26,6 +28,7 @@ const FAQS: { q: string; a: string }[] = [
 export default function CanMyStrataFineMePage() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+      <FaqSchema faqs={FAQS} />
       <h1 className="font-display text-4xl font-bold tracking-tight text-teal">
         Can my strata fine me?
       </h1>

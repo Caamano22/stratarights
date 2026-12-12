@@ -1,10 +1,12 @@
 import Link from "next/link";
+import { RelatedLinks } from "@/components/RelatedLinks";
 import type { Metadata } from "next";
 import { VideoPlayer } from "@/components/VideoPlayer";
 import { MEETINGS, PROVINCES } from "@/lib/strata";
 
 export const metadata: Metadata = {
-  title: "Meeting guide — stratarights.ca",
+  alternates: { canonical: "/meetings" },
+  title: "Strata AGM Guide: Quorum, Proxies & Votes",
   description:
     "AGMs, quorum, proxies and votes in British Columbia and Ontario — the numbers that decide whether a meeting can happen at all. Free. General information, not legal advice.",
 };
@@ -126,6 +128,9 @@ export default function MeetingsPage() {
         </p>
       </div>
     </div>
+      <RelatedLinks
+        links={[{ href: "/strata-special-levy-bc", label: "BC strata special levy: the vote and your share" }, { href: "/bylaw-enforcement", label: "Strata bylaw enforcement" }, { href: "/checker", label: "Strata rules checker" }]}
+      />
     </>
   );
 }

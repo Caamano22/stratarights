@@ -1,10 +1,12 @@
 import Link from "next/link";
+import { RelatedLinks } from "@/components/RelatedLinks";
 import type { Metadata } from "next";
 import { BuyerChecklistTool } from "@/components/BuyerChecklistTool";
 import { VideoPlayer } from "@/components/VideoPlayer";
 
 export const metadata: Metadata = {
-  title: "Buyer checklist — stratarights.ca",
+  alternates: { canonical: "/buyer-checklist" },
+  title: "Buying a Strata or Condo: Document Checklist",
   description:
     "The documents that tell you what you're really buying — the Form B or status certificate, the minutes, and the depreciation report or reserve fund study. Get them and read them before you remove subjects. Free. General information, not legal advice.",
 };
@@ -40,6 +42,9 @@ export default function BuyerChecklistPage() {
         </div>
       </section>
       <BuyerChecklistTool />
+      <RelatedLinks
+        links={[{ href: "/condo-status-certificate-ontario", label: "Ontario condo status certificate: what to check" }, { href: "/bc-strata-depreciation-report", label: "BC strata depreciation report" }, { href: "/strata-insurance-deductible", label: "Who pays the strata insurance deductible?" }]}
+      />
     </>
   );
 }

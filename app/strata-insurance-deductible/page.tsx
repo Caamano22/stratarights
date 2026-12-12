@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { FaqSchema } from "@/components/FaqSchema";
 import { VideoPlayer } from "@/components/VideoPlayer";
 import { PROVINCES } from "@/lib/strata";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/strata-insurance-deductible" },
   title:
-    "Who pays the strata or condo insurance deductible in BC and Ontario? — stratarights.ca",
+    "Who Pays the Strata Insurance Deductible?",
   description:
     "A leak starts in one unit and the building's insurer leaves a deductible. BC's section 158 and Ontario's section 105, what each policy covers, deductible by-laws, and the paper trail owners and councils or boards each need. Free. General information, not legal advice.",
 };
@@ -28,6 +30,7 @@ const FAQS: { q: string; a: string }[] = [
 export default function StrataInsuranceDeductiblePage() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+      <FaqSchema faqs={FAQS} />
       <h1 className="font-display text-4xl font-bold tracking-tight text-teal">
         Who pays the insurance deductible when damage starts in a unit?
       </h1>
