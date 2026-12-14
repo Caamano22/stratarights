@@ -519,7 +519,7 @@ export default function Home() {
             answers?{" "}
             <a
               className="font-semibold text-teal underline underline-offset-2"
-              href="https://rentalrights.ca"
+              href="https://www.rentalrights.ca"
               target="_blank"
               rel="noreferrer"
             >
